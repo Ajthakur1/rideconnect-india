@@ -23,6 +23,7 @@ export type Database = {
           response_status: string
           seller_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -84,6 +85,7 @@ export type Database = {
           updated_at: string
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_number?: string | null
           booking_status?: string
@@ -195,6 +197,7 @@ export type Database = {
           settled_at: string | null
           settlement_status: string
         }
+        ComputedFields: never
         Insert: {
           booking_amount?: number
           booking_id: string
@@ -247,6 +250,7 @@ export type Database = {
           updated_at: string
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -294,6 +298,7 @@ export type Database = {
           payment_status: string
           transaction_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           booking_id: string
@@ -355,6 +360,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -380,6 +386,7 @@ export type Database = {
           seller_id: string | null
           vehicle_id: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -467,6 +474,7 @@ export type Database = {
           user_id: string
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_name: string
@@ -532,6 +540,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -559,6 +568,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -594,6 +604,7 @@ export type Database = {
           status: string
           vehicle_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -653,6 +664,7 @@ export type Database = {
           vehicle_type: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           air_conditioned?: boolean
           airport_price?: number
@@ -726,6 +738,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           full_name?: string | null
@@ -751,7 +764,7 @@ export type Database = {
     }
     Functions: {
       admin_list_sellers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           address: string | null
           business_name: string
@@ -819,10 +832,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_booking_customer: { Args: { _booking_id: string }; Returns: boolean }
       is_requested_seller: { Args: { _booking_id: string }; Returns: boolean }
-      my_seller_id: { Args: never; Returns: string }
+      my_seller_id: { Args: Record<PropertyKey, never>; Returns: string }
       respond_booking_request: {
         Args: { _accept: boolean; _request_id: string }
         Returns: string
